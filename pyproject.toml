@@ -1,0 +1,28 @@
+[project]
+name = "anotador-acusaciones"
+version = "0.1.0"
+description = "Anotación de acusaciones en frases del Diario de Sesiones con un LLM abierto (vLLM)"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "spacy>=3.8,<3.9",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+gpu = ["vllm>=0.10"]
+
+[project.scripts]
+anotador = "anotador.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "anotador"
